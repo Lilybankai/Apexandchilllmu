@@ -1,0 +1,358 @@
+/**
+ * SimGrid LMU Integration — Frontend Styles
+ * All selectors scoped to .ac-lmu-wrap to prevent style bleed into GT7 elements.
+ *
+ * @package ac-simgrid-lmu
+ */
+
+/* =========================================================================
+   Base / Reset within scope
+   ========================================================================= */
+
+.ac-lmu-wrap {
+    box-sizing: border-box;
+    width: 100%;
+    font-family: inherit;
+    color: inherit;
+    line-height: 1.5;
+}
+
+.ac-lmu-wrap *,
+.ac-lmu-wrap *::before,
+.ac-lmu-wrap *::after {
+    box-sizing: inherit;
+}
+
+/* =========================================================================
+   Badges
+   ========================================================================= */
+
+.ac-lmu-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.2em 0.65em;
+    border-radius: 3px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+}
+
+.ac-lmu-badge--active {
+    background-color: #22c55e;
+    color: #fff;
+}
+
+.ac-lmu-badge--completed,
+.ac-lmu-badge--inactive {
+    background-color: #64748b;
+    color: #fff;
+}
+
+.ac-lmu-badge--upcoming {
+    background-color: #3b82f6;
+    color: #fff;
+}
+
+.ac-lmu-badge--results {
+    background-color: #f59e0b;
+    color: #fff;
+}
+
+.ac-lmu-badge--admin {
+    background-color: #ef4444;
+    color: #fff;
+}
+
+/* =========================================================================
+   Error / empty state
+   ========================================================================= */
+
+.ac-lmu-wrap.ac-lmu-error,
+.ac-lmu-wrap.ac-lmu-empty {
+    padding: 1rem;
+    background-color: #f1f5f9;
+    border-left: 4px solid #94a3b8;
+    border-radius: 4px;
+    font-size: 0.9rem;
+    color: #475569;
+}
+
+.ac-lmu-wrap.ac-lmu-error {
+    border-left-color: #ef4444;
+    background-color: #fef2f2;
+    color: #991b1b;
+}
+
+/* =========================================================================
+   Championship
+   ========================================================================= */
+
+.ac-lmu-championship .ac-lmu-champ-header {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-bottom: 0.5rem;
+}
+
+.ac-lmu-championship .ac-lmu-champ-title {
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.ac-lmu-championship .ac-lmu-champ-meta {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+    color: #64748b;
+}
+
+.ac-lmu-champ-season-number {
+    font-weight: 600;
+}
+
+/* =========================================================================
+   Schedule
+   ========================================================================= */
+
+.ac-lmu-schedule {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.ac-lmu-round {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem 1.25rem;
+    background-color: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    transition: box-shadow 0.15s ease;
+}
+
+.ac-lmu-round:hover {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.ac-lmu-round--ended {
+    border-left: 3px solid #f59e0b;
+}
+
+.ac-lmu-round--upcoming {
+    border-left: 3px solid #3b82f6;
+}
+
+.ac-lmu-round-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    flex: 1;
+    min-width: 0;
+}
+
+.ac-lmu-round-number {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #94a3b8;
+}
+
+.ac-lmu-round-name {
+    margin: 0;
+    font-size: 1.05rem;
+    font-weight: 700;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.ac-lmu-round-circuit,
+.ac-lmu-round-date {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    font-size: 0.85rem;
+    color: #64748b;
+}
+
+.ac-lmu-icon {
+    flex-shrink: 0;
+    vertical-align: middle;
+}
+
+.ac-lmu-round-status {
+    display: flex;
+    align-items: flex-start;
+    padding-top: 0.15rem;
+    flex-shrink: 0;
+}
+
+/* =========================================================================
+   Entrylist
+   ========================================================================= */
+
+.ac-lmu-entrylist-count {
+    margin: 0 0 0.75rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #475569;
+}
+
+.ac-lmu-table-scroll {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.ac-lmu-entry-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+    min-width: 320px;
+}
+
+.ac-lmu-entry-table thead tr {
+    background-color: #f8fafc;
+    border-bottom: 2px solid #e2e8f0;
+}
+
+.ac-lmu-entry-table th,
+.ac-lmu-entry-table td {
+    padding: 0.6rem 0.9rem;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.ac-lmu-entry-table th {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #64748b;
+}
+
+.ac-lmu-entry-table tbody tr {
+    border-bottom: 1px solid #f1f5f9;
+    transition: background-color 0.1s ease;
+}
+
+.ac-lmu-entry-table tbody tr:hover {
+    background-color: #f8fafc;
+}
+
+.ac-lmu-col-num {
+    width: 3rem;
+    text-align: center;
+    color: #94a3b8;
+    font-weight: 700;
+}
+
+.ac-lmu-entry-row--admin {
+    background-color: #fff7ed;
+}
+
+/* =========================================================================
+   Registrations
+   ========================================================================= */
+
+.ac-lmu-team-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1rem;
+}
+
+.ac-lmu-team-card {
+    padding: 1rem 1.25rem;
+    background-color: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    transition: box-shadow 0.15s ease;
+}
+
+.ac-lmu-team-card:hover {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.ac-lmu-team-card--inactive {
+    opacity: 0.65;
+}
+
+.ac-lmu-team-card__header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.ac-lmu-team-name {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 700;
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.ac-lmu-team-card__meta {
+    font-size: 0.8rem;
+    color: #64748b;
+    margin-bottom: 0.5rem;
+}
+
+.ac-lmu-driver-list {
+    margin: 0.5rem 0 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid #f1f5f9;
+    padding-top: 0.5rem;
+}
+
+.ac-lmu-driver-item {
+    padding: 0.2rem 0;
+    font-size: 0.85rem;
+    color: #475569;
+}
+
+.ac-lmu-driver-item::before {
+    content: '— ';
+    color: #cbd5e1;
+}
+
+/* =========================================================================
+   Responsive
+   ========================================================================= */
+
+@media (max-width: 600px) {
+
+    .ac-lmu-round {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    .ac-lmu-round-status {
+        padding-top: 0;
+    }
+
+    .ac-lmu-round-name {
+        white-space: normal;
+    }
+
+    .ac-lmu-team-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .ac-lmu-championship .ac-lmu-champ-title {
+        font-size: 1.2rem;
+    }
+}
