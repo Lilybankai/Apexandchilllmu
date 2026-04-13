@@ -3,7 +3,7 @@
  * Plugin Name:       SimGrid LMU Integration
  * Plugin URI:        https://lilybank.agency
  * Description:       Surfaces live Le Mans Ultimate league data from The Sim Grid API on the Apex & Chill Racing League WordPress site.
- * Version:           1.0.0
+ * Version:           1.0.1
  * Requires at least: 6.0
  * Requires PHP:      8.0
  * Author:            The Lilybank Agency Ltd.
@@ -17,7 +17,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 // Plugin constants.
-define( 'AC_LMU_VERSION', '1.0.0' );
+define( 'AC_LMU_VERSION', '1.0.1' );
 define( 'AC_LMU_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'AC_LMU_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
 define( 'AC_LMU_TEXT_DOMAIN', 'ac-simgrid-lmu' );

@@ -4,7 +4,7 @@ Tags: simgrid, le mans ultimate, racing, motorsport, league
 Requires at least: 6.0
 Tested up to: 6.7
 Requires PHP: 8.0
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -16,13 +16,14 @@ The SimGrid LMU Integration plugin connects your WordPress site to The Sim Grid 
 
 **Features:**
 
-* Six ready-to-use shortcodes for Elementor pages, custom post types, and widgets
+* Seven ready-to-use shortcodes for Elementor pages, custom post types, and widgets
 * Transient caching on all API responses — prevents rate-limiting and speeds up page loads
 * Secure wp-admin settings page for Bearer Token storage
 * Connection test and cache management tools
 * Mobile-responsive templates with full-width layout support
 * Scoped CSS — zero interference with existing page elements
 * Graceful fallback messaging when API data is unavailable
+* Manual local standings feed support for LMU when API standings are unavailable
 
 == Installation ==
 
@@ -125,6 +126,25 @@ Displays all registered teams/drivers for a championship.
 **Example:**
 `[lmu_registrations championship_id="710" show_drivers="true"]`
 
+---
+
+= [lmu_standings] =
+
+Displays championship standings from a local JSON file stored in the plugin at `data/standings.json`.
+
+**Attributes:**
+* `car_class` (optional) — Exact class name to render. If omitted, the first class in the file is used.
+* `limit` (optional, default `50`) — Max number of drivers to display.
+* `show_races` (optional, default `false`) — Show each driver's race-by-race points breakdown.
+
+**Example:**
+`[lmu_standings car_class="LMGT3 - Season 1 Gt3" limit="32"]`
+
+**Weekly update workflow:**
+1. Open `wp-content/plugins/ac-simgrid-lmu/data/standings.json`
+2. Replace the full file content with your latest standings JSON
+3. Save the file and refresh your standings page
+
 == Admin Tools ==
 
 **Clear All LMU Cache** — Deletes all `ac_lmu_*` transients from the database. Useful after data updates on The Sim Grid.
@@ -159,6 +179,9 @@ A 2-minute failure cache is applied when an API endpoint returns a non-200 respo
 
 == Changelog ==
 
+= 1.0.1 =
+* Added local JSON standings shortcode: `[lmu_standings]` using `data/standings.json`.
+
 = 1.0.0 =
 * Initial release.
 * Six shortcodes: `[lmu_championship]`, `[lmu_schedule]`, `[lmu_race]`, `[lmu_next_race]`, `[lmu_entrylist]`, `[lmu_registrations]`
@@ -167,6 +190,9 @@ A 2-minute failure cache is applied when an API endpoint returns a non-200 respo
 * Mobile-responsive CSS scoped to `.ac-lmu-wrap`.
 
 == Upgrade Notice ==
+
+= 1.0.1 =
+Adds the `[lmu_standings]` shortcode for manual local standings.
 
 = 1.0.0 =
 Initial release.

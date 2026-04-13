@@ -21,6 +21,7 @@ class AC_LMU_Shortcodes {
 		add_shortcode( 'lmu_registrations', [ __CLASS__, 'registrations' ] );
 		add_shortcode( 'lmu_race',          [ __CLASS__, 'race' ] );
 		add_shortcode( 'lmu_next_race',     [ __CLASS__, 'next_race' ] );
+		add_shortcode( 'lmu_standings',     [ __CLASS__, 'standings' ] );
 	}
 
 	// -------------------------------------------------------------------------
@@ -341,6 +342,54 @@ class AC_LMU_Shortcodes {
 		);
 	}
 
+	/**
+	 * [lmu_standings car_class="" limit="50" show_races="false"]
+	 *
+	 * Reads manually maintained JSON standings from data/standings.json.
+	 */
+	public static function standings( array|string $atts ): string {
+		$atts = shortcode_atts(
+			[
+				'car_class'  => '',
+				'limit'      => '50',
+				'show_races' => 'false',
+			],
+			(array) $atts,
+			'lmu_standings'
+		);
+
+		$data = self::load_manual_standings();
+		if ( is_wp_error( $data ) ) {
+			return self::fallback( $data->get_error_message() );
+		}
+
+		$selected_class = sanitize_text_field( $atts['car_class'] );
+		$class_block    = self::pick_standings_class( $data, $selected_class );
+		if ( empty( $class_block ) || empty( $class_block['standings'] ) || ! is_array( $class_block['standings'] ) ) {
+			return self::fallback( __( 'No standings available for the selected class.', 'ac-simgrid-lmu' ) );
+		}
+
+		$standings = $class_block['standings'];
+		usort(
+			$standings,
+			static fn( array $a, array $b ) => (int) ( $a['position'] ?? 999 ) <=> (int) ( $b['position'] ?? 999 )
+		);
+
+		$limit = absint( $atts['limit'] );
+		if ( $limit > 0 ) {
+			$standings = array_slice( $standings, 0, $limit );
+		}
+
+		return self::render_template(
+			'standings',
+			[
+				'car_class'  => sanitize_text_field( $class_block['carClass'] ?? __( 'Standings', 'ac-simgrid-lmu' ) ),
+				'standings'  => $standings,
+				'show_races' => self::bool_attr( $atts['show_races'], false ),
+			]
+		);
+	}
+
 	// -------------------------------------------------------------------------
 	// Private utilities
 	// -------------------------------------------------------------------------
@@ -373,5 +422,51 @@ class AC_LMU_Shortcodes {
 			}
 		}
 		return 0;
+	}
+
+	/**
+	 * Load manual standings JSON from plugin data directory.
+	 */
+	private static function load_manual_standings(): array|WP_Error {
+		$file = AC_LMU_PLUGIN_DIR . 'data/standings.json';
+		if ( ! file_exists( $file ) ) {
+			return new WP_Error( 'ac_lmu_standings_file_missing', __( 'Standings file not found. Upload data/standings.json to the plugin.', 'ac-simgrid-lmu' ) );
+		}
+
+		$raw = file_get_contents( $file );
+		if ( false === $raw || '' === trim( $raw ) ) {
+			return new WP_Error( 'ac_lmu_standings_file_empty', __( 'Standings file is empty.', 'ac-simgrid-lmu' ) );
+		}
+
+		$decoded = json_decode( $raw, true );
+		if ( ! is_array( $decoded ) ) {
+			return new WP_Error( 'ac_lmu_standings_json_invalid', __( 'Standings JSON is invalid.', 'ac-simgrid-lmu' ) );
+		}
+
+		return $decoded;
+	}
+
+	/**
+	 * Select standings class by exact match, fallback to first class.
+	 */
+	private static function pick_standings_class( array $data, string $car_class ): array {
+		if ( empty( $data ) ) {
+			return [];
+		}
+
+		if ( '' === $car_class ) {
+			return is_array( $data[0] ?? null ) ? $data[0] : [];
+		}
+
+		foreach ( $data as $block ) {
+			if ( ! is_array( $block ) ) {
+				continue;
+			}
+			if ( strtolower( (string) ( $block['carClass'] ?? '' ) ) === strtolower( $car_class ) ) {
+				return $block;
+			}
+		}
+
+		return [];
 	}
 }
